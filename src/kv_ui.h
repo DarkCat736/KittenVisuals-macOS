@@ -20,7 +20,7 @@ namespace UI {
 
     namespace Style {
         ImGuiStyle& get();
-        void updateAllRounding(float roundingAmount);
+        void updateAllRounding(float roundingAmount, bool saveToConfig = true);
         void init();
     }
 }

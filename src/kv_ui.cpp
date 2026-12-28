@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include <filament/Engine.h>
 #include <filament/Renderer.h>
 #include <filament/Scene.h>
@@ -8,7 +9,6 @@
 #include <filament/LightManager.h>
 #include <filament/TransformManager.h>
 #include <imgui.h>
-#include <nlohmann/json.hpp>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -24,23 +24,51 @@ using json = nlohmann::json;
 
 namespace UI {
     namespace Data {
+        json current;
+
         static int load() {
-            std::ifstream file("ui_config.json");
+            ifstream file("ui_config.json");
             if (!file.is_open()) {
-                std::cerr << "Could not open ui_config.json\n";
+                std::cerr << "Could not open ui_config.json for load\n";
                 return -1;
             }
 
-            // Parse the file stream directly into a json object
-            json config = json::parse();
+            current.clear();
+            current = json::parse(file);
 
-            // Extract values using .get<Type>()
-            std::string app_name = config["app_name"].get<std::string>();
-            int width = config["window"]["width"].get<int>();
-            bool fullscreen = config["fullscreen"].get<bool>();
+            std::cout << "UI config loaded from disk\n";
 
-            std::cout << app_name << " (" << width << "px)\n";
             return 0;
+        }
+
+        static int save() {
+            ofstream file("ui_config.json");
+            if (!file.is_open()) {
+                std::cerr << "Could not open ui_config.json for save\n";
+                return -1;
+            }
+            file << std::setw(4) << current << std::endl;
+
+            return 0;
+        }
+
+        //DEFAULT UI SETTINGS
+        static int setDefaults() {
+
+            current.clear();
+
+            current["roundingAmount"] = 4.0f;
+
+            std::cout << "Reset UI config to defaults\n";
+
+            return 0;
+        }
+
+        static void pushDataToUI() {
+            //ROUNDING
+            Style::updateAllRounding(Data::current["roundingAmount"].get<float>(), false);
+
+            std::cout << "Pushed UI config data to UI\n";
         }
     }
 
@@ -62,18 +90,34 @@ namespace UI {
     }
 
     namespace TopMenus {
+        static void uiStyleMenu() {
+            //values
+            float style_roundingAmount = Data::current["roundingAmount"].get<float>();
+
+            if (ImGui::BeginMenu("Style")) {
+                if (ImGui::SliderFloat("UI Rounding", &style_roundingAmount, 0.0f, 10.0f)) {
+                    Style::updateAllRounding(style_roundingAmount, true);
+                }
+
+                if (ImGui::MenuItem("Reset UI Settings to Defaults")) {
+                    Data::setDefaults();
+                    Data::save();
+                    Data::pushDataToUI();
+                }
+
+                ImGui::EndMenu();
+            }
+        }
+
         static void inspector_defaultState() {
             //values
-            static float style_roundingAmount = 4.0f;
+            //none yet
 
             if (ImGui::BeginMainMenuBar()) {
                 if (ImGui::BeginMenu("Edit")) {
-                    if (ImGui::BeginMenu("Style")) {
-                        if (ImGui::SliderFloat("UI Rounding", &style_roundingAmount, 0.0f, 10.0f)) {
-                            Style::updateAllRounding(style_roundingAmount);
-                        }
-                        ImGui::EndMenu();
-                    }
+
+                    uiStyleMenu();
+
                     ImGui::EndMenu();
                 }
                 ImGui::EndMainMenuBar();
@@ -100,7 +144,7 @@ namespace UI {
             return *currentStyle;
         }
 
-        void updateAllRounding(float roundingAmount) {
+         void updateAllRounding(float roundingAmount, bool saveToConfig) {
             //quick ref to style
             ImGuiStyle& editableStyle = get();
 
@@ -114,6 +158,12 @@ namespace UI {
             editableStyle.PopupRounding = roundingAmount;
             editableStyle.ScrollbarRounding = roundingAmount;
             editableStyle.TreeLinesRounding = roundingAmount;
+
+            //SAVE TO CONFIG
+            if (saveToConfig) {
+                Data::current["roundingAmount"] = roundingAmount;
+                Data::save();
+            }
         }
 
         void init() {
@@ -123,9 +173,13 @@ namespace UI {
             //quick ref to style for the init function
             ImGuiStyle& editableStyle = get();
 
+            //LOAD CONFIG
+            if (Data::load() != 0) {
+                Data::setDefaults();
+                Data::save();
+            }
 
-            //ROUNDING
-            updateAllRounding(4.0f);
+            Data::pushDataToUI();
         }
     }
 
