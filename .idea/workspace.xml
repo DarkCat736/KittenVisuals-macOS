@@ -28,7 +28,9 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="59e6b55c-cc6a-4f25-a195-3ea3f3ee3402" name="Changes" comment="Initial commit" />
+    <list default="true" id="59e6b55c-cc6a-4f25-a195-3ea3f3ee3402" name="Changes" comment="Initial commit">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -56,7 +58,7 @@
 }]]></component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
-    "url": "https://github.com/DarkCat736/KittenVisuals.git",
+    "url": "https://github.com/DarkCat736/KittenVisuals-macOS.git",
     "accountId": "5bbe9fb3-80e5-42dd-92f1-361298935e8c"
   }
 }]]></component>
