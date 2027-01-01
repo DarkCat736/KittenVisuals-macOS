@@ -14,6 +14,12 @@
       fileName: "cube.obj",
       type: "obj"
     }
+  ],
+  data: [
+    {
+      type: "kv_clear_options"
+      //depending on type different data can follow
+    }
   ]
 }
 ```

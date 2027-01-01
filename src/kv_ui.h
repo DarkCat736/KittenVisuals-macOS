@@ -30,4 +30,8 @@ namespace KV_UI {
         void updateAllRounding(float roundingAmount, bool saveToConfig = true);
         void init();
     }
+
+    namespace Misc {
+        void aboutKVModal();
+    }
 }

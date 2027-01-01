@@ -116,7 +116,7 @@ namespace KV_UI {
 
         static void defaultState() {
             //values
-            //none yet
+            bool openAboutModal = false;
 
             if (ImGui::BeginMainMenuBar()) {
                 if (ImGui::BeginMenu("File")) {
@@ -132,6 +132,12 @@ namespace KV_UI {
                         KV_PROJECT::saveNewProject();
                     }
 
+                    ImGui::Separator();
+
+                    if (ImGui::MenuItem("About KittenVisuals...")) {
+                        openAboutModal = true;
+                    }
+
                     ImGui::EndMenu();
                 }
 
@@ -143,6 +149,12 @@ namespace KV_UI {
                 }
                 ImGui::EndMainMenuBar();
             }
+
+            if (openAboutModal) {
+                openAboutModal = false;
+                ImGui::OpenPopup("About KittenVisuals");
+            }
+            Misc::aboutKVModal();
         }
     }
 
@@ -258,8 +270,65 @@ namespace KV_UI {
         }
     }
 
+    namespace Misc {
+        static void splashScreen() {
+            if (ImGui::GetFrameCount() == 1) {
+                ImGui::OpenPopup("Welcome!");
+            }
+
+            ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+            ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+
+            if (ImGui::BeginPopupModal("Welcome!", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+                ImGui::Text("Welcome to Kitten Visuals!");
+                ImGui::Text("This software is in early development, so expect many bugs and WIP features.");
+                ImGui::Text("For documentation, questions, or bug reports, visit the GitHub at ");
+                ImGui::SameLine(0.0f, 0.0f);
+                ImGui::TextLinkOpenURL("github.com/DarkCat736/KittenVisuals-macOS", "https://github.com/DarkCat736/KittenVisuals-macOS");
+
+                ImGui::Separator();
+
+                if (ImGui::Button("Get Started", ImVec2(120, 0))) {
+                    ImGui::CloseCurrentPopup();
+                }
+
+                ImGui::EndPopup();
+            }
+        }
+
+        void aboutKVModal() {
+            ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+            ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+
+            if (ImGui::BeginPopupModal("About KittenVisuals", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+                ImGui::Text("KittenVisuals is a theatrical lighting visualizer,\nbuilt to support as many fixtures as possible and to portray them realistically.");
+                ImGui::Text("This software is in early development, so expect many bugs and WIP features.");
+                ImGui::Text("For documentation, questions, or bug reports, visit the GitHub at ");
+                ImGui::SameLine(0.0f, 0.0f);
+                ImGui::TextLinkOpenURL("github.com/DarkCat736/KittenVisuals-macOS", "https://github.com/DarkCat736/KittenVisuals-macOS");
+
+                ImGui::Separator();
+
+                ImGui::Text("Project created by Kiran Hayden");
+                ImGui::Text("Project licensed under the MIT License");
+                ImGui::Text("KittenVisuals copyright (c) 2027 Kiran Hayden");
+
+                ImGui::Separator();
+
+                if (ImGui::Button("Close", ImVec2(120, 0))) {
+                    ImGui::CloseCurrentPopup();
+                }
+
+                ImGui::EndPopup();
+            }
+        }
+    }
+
     //main ui flow
     void FLOW(Engine* eng, View* view, KV_OBJECT_MANAGER& objectManager) {
+        //splash screen, only runs on first frame
+        Misc::splashScreen();
+
         //dock window to side and restrict resizing
         Helpers::windowSizeConfigure();
 

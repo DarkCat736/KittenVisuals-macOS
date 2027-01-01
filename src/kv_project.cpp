@@ -154,6 +154,7 @@ namespace KV_PROJECT {
         currentProject["dateEdited"] = getUTCTimeString();
         currentProject["location"] = nullptr;
         currentProject["files"] = json::array();
+        currentProject["data"] = json::array();
 
         isSaved = false;
 
