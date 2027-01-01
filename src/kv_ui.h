@@ -15,8 +15,15 @@
 
 using namespace filament;
 
-namespace UI {
+namespace KV_UI {
     void FLOW(Engine* eng, View* view, KV_OBJECT_MANAGER& objectManager);
+    void init(SDL_Window& window);
+
+    namespace Helpers {
+        int systemWarning_NoYes_YesDefault(const char* title, const char* message);
+        int systemWarning_YesNo_NoDefault(const char* title, const char* message);
+        void systemError(const char* title, const char* message);
+    }
 
     namespace Style {
         ImGuiStyle& get();

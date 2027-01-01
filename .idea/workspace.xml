@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="BackendCodeEditorMiscSettings">
-    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="7" type="long" />
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="3" type="long" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="CppFormatterOtherPage" type="string" />
   </component>
@@ -19,6 +19,7 @@
   </component>
   <component name="CMakeRunConfigurationManager">
     <generated>
+      <config projectName="KittenVisuals" targetName="nfd" />
       <config projectName="KittenVisuals" targetName="KittenVisuals" />
     </generated>
   </component>
@@ -28,8 +29,38 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="59e6b55c-cc6a-4f25-a195-3ea3f3ee3402" name="Changes" comment="Initial commit">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="59e6b55c-cc6a-4f25-a195-3ea3f3ee3402" name="Changes" comment="Add UI config saving with rounding parameter">
+      <change afterPath="$PROJECT_DIR$/docs/project_format.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/kv_primatives.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/kv_primatives.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/kv_project.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/kv_project.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/basisu" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/basisu" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/cmgen" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/cmgen" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/diffimg" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/diffimg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/filamesh" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/filamesh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/glslminifier" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/glslminifier" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/gltf_viewer" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/gltf_viewer" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/matc" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/matc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/matedit" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/matedit" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/material_sandbox" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/material_sandbox" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/matinfo" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/matinfo" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/mipgen" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/mipgen" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/normal-blending" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/normal-blending" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/resgen" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/resgen" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/roughness-prefilter" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/roughness-prefilter" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/specgen" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/specgen" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/specular-color" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/specular-color" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/filament/bin/uberz" beforeDir="false" afterPath="$PROJECT_DIR$/include/filament/bin/assets/tools/uberz" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/kv_object_manager.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/kv_object_manager.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/kv_object_manager.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/kv_object_manager.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/kv_ui.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/kv_ui.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/kv_ui.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/kv_ui.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,20 +81,26 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "DarkCat736"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;DarkCat736&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/DarkCat736/KittenVisuals-macOS.git",
-    "accountId": "5bbe9fb3-80e5-42dd-92f1-361298935e8c"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/DarkCat736/KittenVisuals-macOS.git&quot;,
+    &quot;accountId&quot;: &quot;5bbe9fb3-80e5-42dd-92f1-361298935e8c&quot;
   }
-}]]></component>
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/CMakeLists.txt" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="WZf4bKSJ" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4,
@@ -74,50 +111,60 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "CMake Application.KittenVisuals.executor": "Run",
-    "CidrDebugProfileConversion": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.RadMigrateCodeStyle": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CMake Application.KittenVisuals.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/include" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/include/filament/bin/assets/tools" />
       <recent name="$PROJECT_DIR$/src" />
       <recent name="$PROJECT_DIR$/include/libs/filagui" />
-      <recent name="$PROJECT_DIR$/generated/resources" />
-      <recent name="$PROJECT_DIR$" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="CMake Application.KittenVisuals">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="KittenVisuals" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="KittenVisuals" TARGET_NAME="KittenVisuals" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="KittenVisuals" RUN_TARGET_NAME="KittenVisuals">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+    <configuration name="nfd" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="KittenVisuals" TARGET_NAME="nfd" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <list>
+      <item itemvalue="CMake Application.KittenVisuals" />
+      <item itemvalue="CMake Application.nfd" />
+    </list>
   </component>
   <component name="SelectedDebugProfileService">{
   &quot;profileIdByStamp&quot;: [
@@ -129,7 +176,7 @@
       &quot;second&quot;: &quot;1ec633d6-c756-4f19-8eb0-0c79209cccd3&quot;
     }
   ],
-  &quot;modificationCount&quot;: 3
+  &quot;modificationCount&quot;: 14
 }</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -155,7 +202,9 @@
       <path value="$PROJECT_DIR$" />
     </ignored-roots>
     <MESSAGE value="Initial commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="Initial commit" />
+    <MESSAGE value="Readme" />
+    <MESSAGE value="Add UI config saving with rounding parameter" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add UI config saving with rounding parameter" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

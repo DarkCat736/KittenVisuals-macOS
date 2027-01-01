@@ -1,3 +1,4 @@
+#include <kv_project.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_metal.h>
 #include <filament/Engine.h>
@@ -20,6 +21,7 @@
 #include <init.h>
 #include <kv_ui.h>
 #include <kv_object_manager.h>
+
 
 using namespace filament;
 using namespace filagui;
@@ -117,52 +119,8 @@ int main(int argc, char** argv) {
         return -1;
     }
 
-    KV_OBJECT_MANAGER KV_objectManager(*renderer.get());
+    KV_OBJECT_MANAGER KV_objectManager(*renderer.get(), *engine.get(), *mainScene.get(), *mainView.get());
     KV_objectManager.init();
-
-    CameraEntityGuard cameraOwner{
-        engine.get(),
-        utils::EntityManager::get().create()
-    };
-
-    Camera* camera = engine->createCamera(cameraOwner.entity);
-
-    if (!camera) {
-        SDL_Log("Camera creation failed");
-        return -1;
-    }
-
-    camera->lookAt(
-    {0.0, 0.0, 5.0},  // camera position
-    {0.0, 0.0, 0.0},  // look-at target
-    {0.0, 1.0, 0.0}   // up direction
-    );
-
-    mainView->setScene(mainScene.get());
-    mainView->setCamera(camera);
-
-    // directional light
-    LightEntityGuard sunOwner{
-        engine.get(),
-        utils::EntityManager::get().create()
-    };
-
-    //destroy lightCreated var after check
-    {
-        int lightCreated =
-           LightManager::Builder(LightManager::Type::DIRECTIONAL)
-               .color(Color::toLinear<ACCURATE>({1.0f, 0.98f, 0.95f}))
-               .intensity(100000.0f)
-               .direction({0.0f, -1.0f, -1.0f})
-               .build(*engine.get(), sunOwner.entity);
-
-        if (lightCreated != 0) {
-            SDL_Log("ERROR: Directional light creation failed");
-            return -1;
-        }
-    }
-
-    mainScene->addEntity(sunOwner.entity);
 
     // ui overlay
     ViewPtr uiView(
@@ -186,7 +144,13 @@ int main(int argc, char** argv) {
         return -1;
     }
 
-    UI::Style::init();
+    //init ui wrapper
+    KV_UI::init(*window.get());
+    //init style interface
+    KV_UI::Style::init();
+    //init project
+    KV_PROJECT::init();
+
 
     ImGui_ImplSDL2_InitForMetal(window.get());
 
@@ -214,13 +178,7 @@ int main(int argc, char** argv) {
                 (uint32_t)drawH
             });
 
-            camera->setProjection(
-                45.0,
-                (double)drawW / (double)drawH,
-                0.1,
-                100.0,
-                Camera::Fov::VERTICAL
-            );
+            KV_objectManager.mainCamera.setProjection(drawW, drawH);
         }
 
         imguiHelper->setDisplaySize(winW, winH, scaleX, scaleY);
@@ -230,7 +188,6 @@ int main(int argc, char** argv) {
     // main loop
     bool running = true;
     uint64_t lastTicks = SDL_GetPerformanceCounter();
-    float lightIntensity = 100000.0f;
 
     while (running) {
         uint64_t now = SDL_GetPerformanceCounter();
@@ -261,7 +218,7 @@ int main(int argc, char** argv) {
 
         // imgui draw lists
         imguiHelper->render(deltaTime, [&](Engine* eng, View* view) {
-            UI::FLOW(eng, view, KV_objectManager);
+            KV_UI::FLOW(eng, view, KV_objectManager);
         });
 
         // render scene, ui overlay

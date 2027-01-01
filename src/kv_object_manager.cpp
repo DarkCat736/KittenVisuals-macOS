@@ -16,6 +16,7 @@
 #include <backends/imgui_impl_sdl2.h>
 #include <imgui.h>
 #include <iostream>
+#include <vector>
 
 //handle destruction of elements on exit
 #include <RAII.h>
@@ -23,7 +24,9 @@
 using namespace std;
 using namespace filament;
 
+
 //CLEAR OPTIONS
+
 
 Renderer::ClearOptions& KV_BG_CLEAR_OPTIONS::get() {
     return KV_BG_CLEAR_OPTIONS::clearOptions;
@@ -45,10 +48,93 @@ void KV_BG_CLEAR_OPTIONS::init() {
 
 KV_BG_CLEAR_OPTIONS::KV_BG_CLEAR_OPTIONS(Renderer& rendererRef) : renderer(rendererRef) {}
 
-//OBJECT MANAGER
 
-void KV_OBJECT_MANAGER::init() {
-    clearOptions.init();
+//CAMERA
+
+
+void KV_CAMERA::init(Scene& scene, View& view) {
+    cameraOwner.engine = &engine;
+    cameraOwner.entity = utils::EntityManager::get().create();
+
+    camera = engine.createCamera(cameraOwner.entity);
+
+    if (!camera) {
+        SDL_Log("Camera creation failed");
+    }
+
+    updatePosAndLookAt(
+        {0.0, 0.0, 5.0},  // camera position
+        {0.0, 0.0, 0.0}  // look-at target
+    );
+
+    view.setScene(&scene);
+    view.setCamera(camera);
 }
 
-KV_OBJECT_MANAGER::KV_OBJECT_MANAGER(Renderer& rendererRef) : renderer(rendererRef), clearOptions(renderer) {}
+void KV_CAMERA::updatePosAndLookAt(math::double3 const& pos, math::double3 const& lookAt) {
+    camera->lookAt(pos, lookAt);
+}
+
+void KV_CAMERA::setProjection(int aspectW, int aspectH) {
+    get().setProjection(
+        45.0,
+        (double)aspectW / (double)aspectH,
+        0.1,
+        100.0,
+        Camera::Fov::VERTICAL
+    );
+}
+
+Camera& KV_CAMERA::get() {
+    return *camera;
+}
+
+KV_CAMERA::KV_CAMERA(Engine& engineRef) : engine(engineRef) {}
+
+
+//LIGHT
+
+
+KV_LIGHT::KV_LIGHT(Engine& engineRef) : engine(engineRef) {}
+
+void KV_LIGHT::init(Scene& scene, LightManager::Type lightType, float intensity, math::float3 color, math::float3 direction) {
+    lightOwner.engine = &engine;
+    lightOwner.entity = utils::EntityManager::get().create();
+    int lightCreated =
+        LightManager::Builder(lightType)
+            .color(Color::toLinear<ACCURATE>(color))
+            .intensity(intensity)
+            .direction(direction)
+            .build(engine, lightOwner.entity);
+
+        if (lightCreated != 0) {
+            SDL_Log("ERROR: Directional light creation failed");
+        }
+
+    scene.addEntity(lightOwner.entity);
+}
+
+
+//OBJECT MANAGER
+
+
+void KV_OBJECT_MANAGER::init() {
+    //CLEAR OPTIONS
+    clearOptions.init();
+    //MAIN CAM
+    mainCamera.init(mainScene, mainView);
+    //SUN LIGHT
+    lights.push_back(KV_LIGHT(engine));
+    getSunKVLight().init(mainScene);
+}
+
+LightManager::Instance KV_OBJECT_MANAGER::getSunLightInstance() {
+    auto& lm = engine.getLightManager();
+    return lm.getInstance(lights[0].lightOwner.entity);
+}
+
+KV_LIGHT& KV_OBJECT_MANAGER::getSunKVLight() {
+    return lights[0];
+}
+
+KV_OBJECT_MANAGER::KV_OBJECT_MANAGER(Renderer& rendererRef, Engine& engineRef, Scene& mainSceneRef, View& mainViewRef) : renderer(rendererRef), engine(engineRef), mainScene(mainSceneRef), mainView(mainViewRef), clearOptions(renderer), mainCamera(engine) {}

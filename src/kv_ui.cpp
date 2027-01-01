@@ -12,9 +12,12 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <SDL2/SDL.h>
 
 #include <kv_object_manager.h>
 #include <kv_ui.h>
+
+#include "kv_project.h"
 
 using namespace filament;
 
@@ -22,7 +25,9 @@ using namespace std;
 
 using json = nlohmann::json;
 
-namespace UI {
+namespace KV_UI {
+    static SDL_Window* window = nullptr;
+
     namespace Data {
         json current;
 
@@ -109,11 +114,27 @@ namespace UI {
             }
         }
 
-        static void inspector_defaultState() {
+        static void defaultState() {
             //values
             //none yet
 
             if (ImGui::BeginMainMenuBar()) {
+                if (ImGui::BeginMenu("File")) {
+                    if (ImGui::MenuItem("New Project")) {
+                        KV_PROJECT::createNew();
+                    }
+
+                    if (ImGui::MenuItem("Save")) {
+                        KV_PROJECT::save();
+                    }
+
+                    if (ImGui::MenuItem("Save As...")) {
+                        KV_PROJECT::saveNewProject();
+                    }
+
+                    ImGui::EndMenu();
+                }
+
                 if (ImGui::BeginMenu("Edit")) {
 
                     uiStyleMenu();
@@ -133,6 +154,60 @@ namespace UI {
 
             ImGui::SetNextWindowPos(ImVec2(workPos.x, workPos.y), ImGuiCond_Always, ImVec2(0.0f, 0.0f));
             ImGui::SetNextWindowSizeConstraints(ImVec2(200.0f, workSize.y), ImVec2(FLT_MAX, workSize.y));
+        }
+
+        int systemWarning_NoYes_YesDefault(const char* title, const char* message) {
+            const SDL_MessageBoxButtonData buttons[] = {
+                { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Yes" },
+                { SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "No" },
+            };
+
+            const SDL_MessageBoxData messageBoxData = {
+                SDL_MESSAGEBOX_WARNING,
+                window,
+                title,
+                message,
+                SDL_arraysize(buttons),
+                buttons,
+                nullptr
+            };
+
+            int buttonID = -1;
+            if (SDL_ShowMessageBox(&messageBoxData, &buttonID) < 0) {
+                SDL_Log("Error displaying SDL warning box");
+                return -1;
+            }
+            return buttonID;
+        }
+
+        int systemWarning_YesNo_NoDefault(const char* title, const char* message) {
+            const SDL_MessageBoxButtonData buttons[] = {
+                { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "No" },
+                { SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Yes" },
+            };
+
+            const SDL_MessageBoxData messageBoxData = {
+                SDL_MESSAGEBOX_WARNING,
+                window,
+                title,
+                message,
+                SDL_arraysize(buttons),
+                buttons,
+                nullptr
+            };
+
+            int buttonID = -1;
+            if (SDL_ShowMessageBox(&messageBoxData, &buttonID) < 0) {
+                SDL_Log("Error displaying SDL warning box");
+                return -1;
+            }
+            return buttonID;
+        }
+
+        void systemError(const char* title, const char* message) {
+            if (SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, title, message, window) < 0) {
+                cout << "Error dialog failed.\n";
+            }
         }
     }
 
@@ -188,11 +263,11 @@ namespace UI {
         //dock window to side and restrict resizing
         Helpers::windowSizeConfigure();
 
-        ImGui::Begin("Scene Inspector");
+        ImGui::Begin((KV_PROJECT::currentProject["name"].get<string>() + " - Inspector").c_str());
 
-        TopMenus::inspector_defaultState();
+        TopMenus::defaultState();
 
-        ImGui::Text("Kitten Visuals - Welcome!");
+        ImGui::Text("Welcome to Kitten Visuals!");
         // if (ImGui::SliderFloat("Sun Intensity", &lightIntensity, 0.0f, 200000.0f)) {
         //     auto& lm = eng->getLightManager();
         //     lm.setIntensity(lm.getInstance(sunOwner.entity), lightIntensity);
@@ -205,6 +280,11 @@ namespace UI {
             objectManager.clearOptions.update();
         }
         HelpMarkers::colorInput();
+
         ImGui::End();
+    }
+
+    void init(SDL_Window& windowRef) {
+        window = &windowRef;
     }
 }
