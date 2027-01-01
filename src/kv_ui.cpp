@@ -124,6 +124,12 @@ namespace KV_UI {
                         KV_PROJECT::createNew();
                     }
 
+                    if (ImGui::MenuItem("Open Project...")) {
+                        KV_PROJECT::openAndLoad();
+                    }
+
+                    ImGui::Separator();
+
                     if (ImGui::MenuItem("Save")) {
                         KV_PROJECT::save();
                     }
@@ -159,12 +165,21 @@ namespace KV_UI {
     }
 
     namespace Helpers {
-        static void windowSizeConfigure() {
+        static void windowSizeConfigureLeft() {
             const ImGuiViewport* viewport = ImGui::GetMainViewport();
             ImVec2 workPos = viewport->WorkPos;
             ImVec2 workSize = viewport->WorkSize;
 
             ImGui::SetNextWindowPos(ImVec2(workPos.x, workPos.y), ImGuiCond_Always, ImVec2(0.0f, 0.0f));
+            ImGui::SetNextWindowSizeConstraints(ImVec2(200.0f, workSize.y), ImVec2(FLT_MAX, workSize.y));
+        }
+
+        static void windowSizeConfigureRight() {
+            const ImGuiViewport* viewport = ImGui::GetMainViewport();
+            ImVec2 workPos = viewport->WorkPos;
+            ImVec2 workSize = viewport->WorkSize;
+
+            ImGui::SetNextWindowPos(ImVec2(workSize.x, workPos.y), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
             ImGui::SetNextWindowSizeConstraints(ImVec2(200.0f, workSize.y), ImVec2(FLT_MAX, workSize.y));
         }
 
@@ -329,12 +344,13 @@ namespace KV_UI {
         //splash screen, only runs on first frame
         Misc::splashScreen();
 
-        //dock window to side and restrict resizing
-        Helpers::windowSizeConfigure();
-
-        ImGui::Begin((KV_PROJECT::currentProject["name"].get<string>() + " - Inspector").c_str());
-
         TopMenus::defaultState();
+
+        //dock window to side and restrict resizing
+        Helpers::windowSizeConfigureLeft();
+
+        //INSPECTOR
+        ImGui::Begin(((KV_PROJECT::isSaved ? "" : "* ") + KV_PROJECT::currentProject["name"].get<string>() + " - Inspector").c_str());
 
         ImGui::Text("Welcome to Kitten Visuals!");
         // if (ImGui::SliderFloat("Sun Intensity", &lightIntensity, 0.0f, 200000.0f)) {
@@ -342,13 +358,49 @@ namespace KV_UI {
         //     lm.setIntensity(lm.getInstance(sunOwner.entity), lightIntensity);
         // }
         //
-        ImGui::SeparatorText("Light Options");
-        static ImVec4 bgColor = ImVec4(0.0f, 0.0f, 0.0f, 1.0f);
-        if (ImGui::ColorEdit3("BG Color", (float*)&bgColor, ImGuiColorEditFlags_None)) {
-            objectManager.clearOptions.get().clearColor = {bgColor.x, bgColor.y, bgColor.z, bgColor.w};
-            objectManager.clearOptions.update();
+
+        ImGui::End();
+
+
+        //dock window to side and restrict resizing
+        Helpers::windowSizeConfigureRight();
+
+        //LIBRARIES, HIERARCHY
+        ImGui::Begin("Project");
+
+        if (ImGui::BeginTabBar("Project Tab Bar")) {
+            if (ImGui::BeginTabItem("Hierarchy")) {
+                ImGui::Text("Hierarchy...");
+                ImGui::EndTabItem();
+            }
+
+            if (ImGui::BeginTabItem("Files")) {
+                ImGui::Text("Files...");
+                ImGui::EndTabItem();
+            }
+
+            if (ImGui::BeginTabItem("Settings")) {
+
+                ImGui::SeparatorText("Project Light Options");
+                ImVec4 bgColor = ImVec4(
+                    KV_PROJECT::currentProject["data"][objectManager.clearOptions.projectDataIndex]["r"].get<double>(),
+                    KV_PROJECT::currentProject["data"][objectManager.clearOptions.projectDataIndex]["g"].get<double>(),
+                    KV_PROJECT::currentProject["data"][objectManager.clearOptions.projectDataIndex]["b"].get<double>(),
+                    1.0f
+                );
+
+                if (ImGui::ColorEdit3("BG Color", (float*)&bgColor, ImGuiColorEditFlags_None)) {
+                    objectManager.clearOptions.get().clearColor = {bgColor.x, bgColor.y, bgColor.z, bgColor.w};
+                    objectManager.clearOptions.update();
+                }
+
+                HelpMarkers::colorInput();
+
+                ImGui::EndTabItem();
+            }
+
+            ImGui::EndTabBar();
         }
-        HelpMarkers::colorInput();
 
         ImGui::End();
     }

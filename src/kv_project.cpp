@@ -8,6 +8,7 @@
 
 #include "kv_project.h"
 #include "kv_ui.h"
+#include "kv_object_manager.h"
 
 using json = nlohmann::json;
 using namespace std;
@@ -25,9 +26,25 @@ static string getUTCTimeString() {
 }
 
 namespace KV_PROJECT {
-    bool isSaved = true;
+    json currentProject;
+    KV_OBJECT_MANAGER* KV_objectManager = nullptr;
 
-    void init() {
+    namespace DataID {
+        //data IDs defined in header
+    }
+
+    namespace DataParsers {
+        int KV_CLEAR_OPTIONS(int jsonIterator) {
+            KV_objectManager->clearOptions.projectDataIndex = jsonIterator;
+            KV_objectManager->clearOptions.clearOptions.clearColor = {currentProject["data"][jsonIterator]["r"].get<double>(), currentProject["data"][jsonIterator]["g"].get<double>(), currentProject["data"][jsonIterator]["b"].get<double>(), 1.0f};
+            KV_objectManager->clearOptions.update(false);
+            return 0;
+        }
+    }
+
+    void init(KV_OBJECT_MANAGER* objectManagerPtr) {
+        currentProject = json::object();
+        KV_objectManager = objectManagerPtr;
         createNew();
     }
 
@@ -93,6 +110,9 @@ namespace KV_PROJECT {
             return -1;
         }
 
+        //set edited date
+        currentProject["dateEdited"] = getUTCTimeString();
+
         //create project data file and save the in-program json
         ofstream file(currentProject["location"].get<string>() + "/project_data.json");
         if (!file.is_open()) {
@@ -115,6 +135,9 @@ namespace KV_PROJECT {
             return saveNewProject();
         }
 
+        //set edited date
+        currentProject["dateEdited"] = getUTCTimeString();
+
         //open project data file and save the in-program json
         ofstream file(currentProject["location"].get<string>() + "/project_data.json");
         if (!file.is_open()) {
@@ -124,6 +147,34 @@ namespace KV_PROJECT {
         }
         file << setw(4) << currentProject << endl;
         isSaved = true;
+
+        return 0;
+    }
+
+    int projectDataParse() {
+        if (currentProject.contains("data") && currentProject["data"].is_array()) {
+            int i = 0;
+
+            for (const auto& item : currentProject["data"]) {
+                switch (item["type"].get<int>()) {
+                case DataID::KV_CLEAR_OPTIONS:
+                    if (DataParsers::KV_CLEAR_OPTIONS(i) != 0) {
+                        return -1;
+                    }
+                    break;
+                default:
+                    std::cout << "Invalid data type.\n";
+                    KV_UI::Helpers::systemError("KV_PROJECT ERROR", "Invalid data type in project data file. Are you loading a project from a newer version of KittenVisuals?");
+                    return -1;
+                    break;
+                }
+
+                ++i;
+            }
+        } else {
+            KV_UI::Helpers::systemError("KV_PROJECT ERROR", "Project data structure not found or corrupted.");
+            return -1;
+        }
 
         return 0;
     }
@@ -156,8 +207,71 @@ namespace KV_PROJECT {
         currentProject["files"] = json::array();
         currentProject["data"] = json::array();
 
+        KV_objectManager->projectRequirements();
+
+        projectDataParse();
+
         isSaved = false;
 
         return 0;
+    }
+
+    int openAndLoad() {
+        //save project if it isn't empty and isn't saved
+        if (!currentProject.empty() && !isSaved) {
+            int dialogResult = KV_UI::Helpers::systemWarning_NoYes_YesDefault("Unsaved project warning", "Would you like to save the current project before opening a different one?");
+            if (dialogResult == 0) {
+                cout << "Current unsaved project not saved before open project." << endl;
+            } else if (dialogResult == 1) {
+                if (save() != 0) {
+                    KV_UI::Helpers::systemError("KV_PROJECT ERROR", "Current project save failed. Aborting open project.");
+                    return -1;
+                }
+            } else {
+                cout << "Dialog error, open project failed." << endl;
+                KV_UI::Helpers::systemError("KV_PROJECT ERROR", "Open project failed due to dialog error.");
+                return -1;
+            }
+        }
+
+        //open dialog
+        NFD_Init();
+
+        nfdu8char_t *outPath = nullptr;
+        nfdpickfolderu8args_t args = {0};
+        nfdresult_t result = NFD_PickFolderU8_With(&outPath, &args);
+
+        if (result == NFD_OKAY) {
+            cout << "Opening and loading " << outPath << endl;
+        } else if (result == NFD_CANCEL) {
+            cout << "User cancelled open project." << endl;
+            return -1;
+        } else {
+            cout << "Error opening project: " << NFD_GetError() << endl;
+            KV_UI::Helpers::systemError("KV_PROJECT ERROR", "Failed to get project path from file picker.");
+            return -1;
+        }
+
+        string directoryStringVer(outPath);
+
+        //load json project data
+        ifstream file((directoryStringVer + "/project_data.json").c_str());
+        if (!file.is_open()) {
+            std::cerr << "Could not open project data for load\n";
+            KV_UI::Helpers::systemError("KV_PROJECT ERROR", "Failed to load project data file.");
+            return -1;
+        }
+
+        currentProject.clear();
+        currentProject = json::parse(file);
+
+        NFD_FreePathU8(outPath);
+        NFD_Quit();
+
+        isSaved = true;
+
+        //TODO: destroy all existing loaded project elements
+
+        return projectDataParse();
     }
 }

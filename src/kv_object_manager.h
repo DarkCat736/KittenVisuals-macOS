@@ -31,8 +31,10 @@ public:
     Renderer::ClearOptions& get();
 
     void setDefaultVals();
-    void update();
+    void update(bool save = true);
     void init();
+
+    int projectDataIndex = -1;
 
     KV_BG_CLEAR_OPTIONS(Renderer& rendererRef);
 };
@@ -72,6 +74,7 @@ public:
     std::vector<KV_LIGHT> lights;
 
     void init();
+    void projectRequirements();
     LightManager::Instance getSunLightInstance();
     KV_LIGHT& getSunKVLight();
 

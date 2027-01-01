@@ -18,7 +18,7 @@
 
 //handle destruction of elements on exit
 #include <RAII.h>
-#include <init.h>
+#include <globals.h>
 #include <kv_ui.h>
 #include <kv_object_manager.h>
 
@@ -144,12 +144,12 @@ int main(int argc, char** argv) {
         return -1;
     }
 
+    //init project
+    KV_PROJECT::init(&KV_objectManager);
     //init ui wrapper
     KV_UI::init(*window.get());
     //init style interface
     KV_UI::Style::init();
-    //init project
-    KV_PROJECT::init();
 
 
     ImGui_ImplSDL2_InitForMetal(window.get());

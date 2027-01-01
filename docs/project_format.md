@@ -17,9 +17,22 @@
   ],
   data: [
     {
-      type: "kv_clear_options"
+      type: 0 //type is an id, they are defined in project namespace
       //depending on type different data can follow
     }
   ]
+}
+```
+
+## Data Formats
+
+**KV_CLEAR_OPTIONS _(0)_**
+
+```json5
+{
+  type: 0,
+  r: 255,
+  g: 255,
+  b: 255
 }
 ```

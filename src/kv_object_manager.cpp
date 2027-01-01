@@ -1,4 +1,7 @@
+#include <nlohmann/json.hpp>
+
 #include "kv_object_manager.h"
+#include "kv_project.h"
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_metal.h>
@@ -37,13 +40,20 @@ void KV_BG_CLEAR_OPTIONS::setDefaultVals() {
     clearOptions.clear = true;
 }
 
-void KV_BG_CLEAR_OPTIONS::update() {
+void KV_BG_CLEAR_OPTIONS::update(bool save) {
     renderer.setClearOptions(clearOptions);
+
+    if (save) {
+        KV_PROJECT::currentProject.at("data").at(projectDataIndex)["r"] = clearOptions.clearColor.x;
+        KV_PROJECT::currentProject.at("data").at(projectDataIndex)["g"] = clearOptions.clearColor.y;
+        KV_PROJECT::currentProject.at("data").at(projectDataIndex)["b"] = clearOptions.clearColor.z;
+        KV_PROJECT::isSaved = false;
+    }
 }
 
 void KV_BG_CLEAR_OPTIONS::init() {
     setDefaultVals();
-    update();
+    update(false);
 }
 
 KV_BG_CLEAR_OPTIONS::KV_BG_CLEAR_OPTIONS(Renderer& rendererRef) : renderer(rendererRef) {}
@@ -126,6 +136,17 @@ void KV_OBJECT_MANAGER::init() {
     //SUN LIGHT
     lights.push_back(KV_LIGHT(engine));
     getSunKVLight().init(mainScene);
+}
+
+void KV_OBJECT_MANAGER::projectRequirements() {
+    //CLEAR OPTIONS
+    KV_PROJECT::currentProject["data"].push_back({
+        {"type", KV_PROJECT::DataID::KV_CLEAR_OPTIONS},
+        {"r", 0.0},
+        {"g", 0.0},
+        {"b", 0.0}
+    });
+    clearOptions.projectDataIndex = KV_PROJECT::currentProject["data"].size() - 1;
 }
 
 LightManager::Instance KV_OBJECT_MANAGER::getSunLightInstance() {

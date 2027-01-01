@@ -16,7 +16,6 @@ FetchContent_MakeAvailable(json)
 
 add_executable(KittenVisuals
         src/main.cpp
-        src/init.cpp
         src/kv_object_manager.cpp
         src/kv_primatives.cpp
         src/kv_ui.cpp
